@@ -35,6 +35,11 @@ abstract class MenuViewManagerBase : ReactClippingViewManager<MenuView>() {
     view.setIsOpenOnLongPress(isOnLongPress)
   }
 
+  override fun onAfterUpdateTransaction(view: MenuView) {
+    super.onAfterUpdateTransaction(view)
+    view.updateClickable()
+  }
+
   override fun getExportedCustomDirectEventTypeConstants(): MutableMap<String, Any> {
     return MapBuilder.of(
             "onPressAction",

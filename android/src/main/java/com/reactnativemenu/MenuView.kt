@@ -53,6 +53,9 @@ class MenuView(private val mContext: ReactContext) : ReactViewGroup(mContext) {
 
   override fun addView(child: View?, index: Int, params: ViewGroup.LayoutParams?) {
     super.addView(child, index, params)
+    if (isFocusable || mIsOnLongPress) {
+      return
+    }
     // Make child views trigger menu when clicked via TalkBack
     child?.let {
       it.isClickable = true
@@ -61,6 +64,10 @@ class MenuView(private val mContext: ReactContext) : ReactViewGroup(mContext) {
         performClick()
       }
     }
+  }
+
+  fun updateClickable() {
+    isClickable = isFocusable && !mIsOnLongPress
   }
 
   override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {

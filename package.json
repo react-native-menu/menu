@@ -1,6 +1,6 @@
 {
   "name": "@react-native-menu/menu",
-  "version": "2.3.6",
+  "version": "2.4.0",
   "description": "UIMenu component for react-native",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",

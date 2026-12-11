@@ -36,10 +36,14 @@ const MenuComponent = forwardRef<MenuComponentRef, NativeMenuComponentProps>(
 							Commands.show(nativeRef.current);
 						} else {
 							const node = findNodeHandle(nativeRef.current);
-							const command =
-								UIManager.getViewManagerConfig("MenuView").Commands.show;
+							const config = UIManager.getViewManagerConfig("MenuView") as
+								| { Commands?: { show?: number } }
+								| null;
+							const command = config?.Commands?.show;
 
-							UIManager.dispatchViewManagerCommand(node, command, []);
+							if (node != null && command != null) {
+								UIManager.dispatchViewManagerCommand(node, command, []);
+							}
 						}
 					}
 				},

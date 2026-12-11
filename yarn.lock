@@ -5139,6 +5139,7 @@ __metadata:
     "@callstack/react-native-visionos": "npm:^0.79.6"
     "@react-native-community/cli": "npm:^21.1.2"
     "@react-native/babel-preset": "npm:^0.88.2"
+    "@react-native/jest-preset": "npm:0.88.2"
     "@react-native/metro-config": "npm:0.88.2"
     "@release-it/conventional-changelog": "npm:^12.0.2"
     "@rnx-kit/metro-config": "npm:^2.1.1"
@@ -5514,6 +5515,21 @@ __metadata:
   version: 0.88.2
   resolution: "@react-native/gradle-plugin@npm:0.88.2"
   checksum: 10c0/456d75ed0a0490dcff263e0447c9eeae8f68dfafb69a40f416c19266a2a56bc310180f7fdefd8399281d5495d6cde5f0398e03a4dae7ae81fc888558773a2822
+  languageName: node
+  linkType: hard
+
+"@react-native/jest-preset@npm:0.88.2":
+  version: 0.88.2
+  resolution: "@react-native/jest-preset@npm:0.88.2"
+  dependencies:
+    "@jest/create-cache-key-function": "npm:^29.7.0"
+    "@react-native/js-polyfills": "npm:0.88.2"
+    babel-jest: "npm:^29.7.0"
+    jest-environment-node: "npm:^29.7.0"
+    regenerator-runtime: "npm:^0.13.2"
+  peerDependencies:
+    react: ^19.2.3
+  checksum: 10c0/bcf303fe12e47f9643dcaa147a2c6fa20ae652e4cdd946b8dfcdb8222c7c6407c62106c90a1a8776b3a5c982045faf21571dc3aa10d57336b17f5db261f41ab1
   languageName: node
   linkType: hard
 

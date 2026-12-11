@@ -1,7 +1,8 @@
 {
 	"compilerOptions": {
 		"paths": {
-			"@react-native-menu/menu": ["./src/index"]
+			"@react-native-menu/menu": ["./src/index"],
+			"@react-native-menu/menu/src/*": ["./src/*"]
 		},
 		"allowUnreachableCode": false,
 		"allowUnusedLabels": false,

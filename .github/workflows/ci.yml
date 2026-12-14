@@ -119,7 +119,7 @@ jobs:
         env:
           YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
         run: |
-          yarn add --dev --exact react-native@0.81.1 react@19.1.0 @react-native/babel-preset@0.81.1 @react-native/metro-config@0.81.1 @react-native-community/cli@20.0.2
+          yarn add --dev --exact react-native@0.81.1 react@19.1.0 @react-native/babel-preset@0.81.1 @react-native/community-cli-plugin@0.81.1 @react-native/metro-config@0.81.1 @react-native-community/cli@20.0.2
           mv example/ios/Podfile.lock "$RUNNER_TEMP/Podfile-new-arch.lock"
       - name: Install Dependencies
         run: yarn && yarn bootstrap

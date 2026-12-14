@@ -57,6 +57,7 @@
     "@callstack/react-native-visionos": "^0.79.6",
     "@react-native-community/cli": "^21.1.2",
     "@react-native/babel-preset": "^0.89.0",
+    "@react-native/community-cli-plugin": "0.89.0",
     "@react-native/jest-preset": "0.89.0",
     "@react-native/metro-config": "0.89.0",
     "@release-it/conventional-changelog": "^12.0.2",

@@ -5097,6 +5097,7 @@ __metadata:
     "@callstack/react-native-visionos": "npm:^0.79.6"
     "@react-native-community/cli": "npm:^21.1.2"
     "@react-native/babel-preset": "npm:^0.89.0"
+    "@react-native/community-cli-plugin": "npm:0.89.0"
     "@react-native/jest-preset": "npm:0.89.0"
     "@react-native/metro-config": "npm:0.89.0"
     "@release-it/conventional-changelog": "npm:^12.0.2"

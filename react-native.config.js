@@ -1,3 +1,8 @@
+const {
+	bundleCommand,
+	startCommand,
+} = require("@react-native/community-cli-plugin");
+
 const project = (() => {
 	const path = require("node:path");
 	try {
@@ -18,6 +23,8 @@ const project = (() => {
 })();
 
 module.exports = {
+	// Prefer the app's Metro commands over the older copies registered by visionOS.
+	commands: [bundleCommand, startCommand],
 	dependencies: {
 		// Help rn-cli find and autolink this library
 		"@react-native-menu/menu": {

@@ -1,4 +1,5 @@
 import type {
+	AccessibilityProps,
 	ColorValue,
 	processColor,
 	StyleProp,
@@ -181,8 +182,9 @@ type MenuComponentPropsBase = {
 	testID?: string;
 };
 
-export type MenuComponentProps =
-	React.PropsWithChildren<MenuComponentPropsBase>;
+export type MenuComponentProps = React.PropsWithChildren<
+	MenuComponentPropsBase & AccessibilityProps
+>;
 
 export type MenuComponentRef = {
 	/**
@@ -204,7 +206,7 @@ export type ProcessedMenuAction = Omit<
 	subactions?: ProcessedMenuAction[];
 };
 
-export type NativeMenuComponentProps = {
+export type NativeMenuComponentProps = AccessibilityProps & {
 	style?: StyleProp<ViewStyle>;
 	onPressAction?: ({ nativeEvent }: NativeActionEvent) => void;
 	onCloseMenu?: () => void;

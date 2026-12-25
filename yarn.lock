@@ -11273,8 +11273,8 @@ __metadata:
   linkType: hard
 
 "react-native-builder-bob@npm:^0.44.1":
-  version: 0.44.1
-  resolution: "react-native-builder-bob@npm:0.44.1"
+  version: 0.44.2
+  resolution: "react-native-builder-bob@npm:0.44.2"
   dependencies:
     "@babel/core": "npm:^7.29.7"
     "@babel/plugin-transform-flow-strip-types": "npm:^7.29.7"
@@ -11295,12 +11295,12 @@ __metadata:
     json5: "npm:^2.2.3"
     kleur: "npm:^4.1.5"
     prompts: "npm:^2.4.2"
-    typescript: "npm:^6.0.3"
+    typescript: "npm:^7.1.2"
     which: "npm:^7.0.0"
     yargs: "npm:^18.2.0"
   bin:
     bob: bin/bob
-  checksum: 10c0/090c1b71c1ef8aad1b92eb6b54d886c9a965d3dd853b7185e028a5ab0f2dafac6b0ad8ea1c1684dc3203c1e5a0385a8d2c9ae310198ede0712a6148b699da755
+  checksum: 10c0/8bcbc62910e1cc0c5979a554af50c2a62307fd2a9286086bf20e28cc8a39366a91069f84592c64ba5e0eb7e4513a5c63c5bcc80f954d00064523f88d550fb297
   languageName: node
   linkType: hard
 
@@ -12521,7 +12521,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@npm:7.1.2":
+"typescript@npm:7.1.2, typescript@npm:^7.1.2":
   version: 7.1.2
   resolution: "typescript@npm:7.1.2"
   dependencies:
@@ -12595,17 +12595,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@npm:^6.0.3":
-  version: 6.0.3
-  resolution: "typescript@npm:6.0.3"
-  bin:
-    tsc: bin/tsc
-    tsserver: bin/tsserver
-  checksum: 10c0/4a25ff5045b984370f48f196b3a0120779b1b343d40b9a68d114ea5e5fff099809b2bb777576991a63a5cd59cf7bffd96ff6fe10afcefbcb8bd6fb96ad4b6606
-  languageName: node
-  linkType: hard
-
-"typescript@patch:typescript@npm%3A7.1.2#optional!builtin<compat/typescript>":
+"typescript@patch:typescript@npm%3A7.1.2#optional!builtin<compat/typescript>, typescript@patch:typescript@npm%3A^7.1.2#optional!builtin<compat/typescript>":
   version: 7.1.2
   resolution: "typescript@patch:typescript@npm%3A7.1.2#optional!builtin<compat/typescript>::version=7.1.2&hash=5adc0c"
   dependencies:
@@ -12676,16 +12666,6 @@ __metadata:
   bin:
     tsc: bin/tsc
   checksum: 10c0/d76d6b12e9bedfcf47cd52c54362ecb3d11974aeca65cc03b7b58326df3b909990585a9d39625b840b550d21af0811f84ab0ed70e800682c8dd0a93b7affa664
-  languageName: node
-  linkType: hard
-
-"typescript@patch:typescript@npm%3A^6.0.3#optional!builtin<compat/typescript>":
-  version: 6.0.3
-  resolution: "typescript@patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>::version=6.0.3&hash=5adc0c"
-  bin:
-    tsc: bin/tsc
-    tsserver: bin/tsserver
-  checksum: 10c0/eed465bd04b344517bd91eb232fd0187d93e34625c65ec93777449e29157c6c2accae409474a68a867b90465224d4908f9bce78ad763c159cacd7263ae24b5fc
   languageName: node
   linkType: hard
 

@@ -94,7 +94,10 @@ jobs:
       - name: Check SwiftPM package
         run: node scripts/check-spm.mjs
   ios:
-    runs-on: macos-latest
+    # `macos-latest` is arm64, and GitHub has been short of those runners: jobs
+    # get cancelled after 15 minutes without starting. Intel runners are a
+    # separate pool. Switch back once arm64 capacity recovers.
+    runs-on: macos-26-intel
     strategy:
       matrix:
         node-version: [22]

@@ -43,7 +43,7 @@ The example app is built with [`react-native-test-app`](https://github.com/micro
 
 Platform resolution is by file extension, resolved by Metro:
 - `src/UIMenuView.ios.tsx` → re-exports the codegen'd native component directly.
-- `src/UIMenuView.android.tsx` → `requireNativeComponent("MenuView")` plus an imperative `show()` ref. It dispatches via `codegenNativeCommands` when `global.nativeFabricUIManager` is set, and falls back to `UIManager.dispatchViewManagerCommand` on the old architecture. `show()` is Android-only.
+- `src/UIMenuView.android.tsx` → `requireNativeComponent("MenuView")` plus an imperative `show()` ref. It dispatches via `codegenNativeCommands` when `global.nativeFabricUIManager` is set, and falls back to `UIManager.dispatchViewManagerCommand` on the old architecture. `show()` is Android-only. Presses in the `hitSlop` area are also handled here, in `src/useHitSlopPress.ts`, because Android never sends them to the native view.
 - `src/UIMenuView.tsx` → inert `View` fallback (web/other platforms); menu behavior is a TODO there.
 
 **Two parallel type definitions, deliberately:**
@@ -62,7 +62,7 @@ Three directories split by architecture, with the actual menu logic shared:
 
 ### Android (`android/`)
 
-`MenuView.kt` (a `ReactViewGroup`) owns the `PopupMenu`, gesture detection (tap vs. long press), the touch delegate for `hitSlop`, and drawable/color resolution. It is architecture-independent.
+`MenuView.kt` (a `ReactViewGroup`) owns the `PopupMenu`, gesture detection (tap vs. long press), and drawable/color resolution. It is architecture-independent.
 
 The view *manager* is split three ways, wired up by `sourceSets` in `android/build.gradle`:
 - `MenuViewManagerBase.kt` (`src/main/`) — all `@ReactProp` setters and event constants.

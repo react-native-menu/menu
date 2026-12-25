@@ -6,7 +6,8 @@ import {
 	UIManager,
 } from "react-native";
 import type { MenuComponentRef, NativeMenuComponentProps } from "./types";
-import { forwardRef, useImperativeHandle, useRef } from "react";
+import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+import { useHitSlopPress } from "./useHitSlopPress";
 
 const NativeMenuComponent = requireNativeComponent(
 	"MenuView",
@@ -24,34 +25,36 @@ const MenuComponent = forwardRef<MenuComponentRef, NativeMenuComponentProps>(
 	(props, ref) => {
 		const nativeRef = useRef(null);
 
-		useImperativeHandle(
-			ref,
-			() => ({
-				show: () => {
-					if (nativeRef.current) {
-						// biome-ignore lint/suspicious/noExplicitAny: React Native runtime flags like nativeFabricUIManager are not in TypeScript types. Using `any` here is intentional and safe.
-						const isFabric = !!(global as any).nativeFabricUIManager;
+		const show = useCallback(() => {
+			if (nativeRef.current) {
+				// biome-ignore lint/suspicious/noExplicitAny: React Native runtime flags like nativeFabricUIManager are not in TypeScript types. Using `any` here is intentional and safe.
+				const isFabric = !!(global as any).nativeFabricUIManager;
 
-						if (isFabric) {
-							Commands.show(nativeRef.current);
-						} else {
-							const node = findNodeHandle(nativeRef.current);
-							const config = UIManager.getViewManagerConfig("MenuView") as
-								| { Commands?: { show?: number } }
-								| null;
-							const command = config?.Commands?.show;
+				if (isFabric) {
+					Commands.show(nativeRef.current);
+				} else {
+					const node = findNodeHandle(nativeRef.current);
+					const config = UIManager.getViewManagerConfig("MenuView") as {
+						Commands?: { show?: number };
+					} | null;
+					const command = config?.Commands?.show;
 
-							if (node != null && command != null) {
-								UIManager.dispatchViewManagerCommand(node, command, []);
-							}
-						}
+					if (node != null && command != null) {
+						UIManager.dispatchViewManagerCommand(node, command, []);
 					}
-				},
-			}),
-			[],
-		);
+				}
+			}
+		}, []);
 
-		return <NativeMenuComponent {...props} ref={nativeRef} />;
+		useImperativeHandle(ref, () => ({ show }), [show]);
+
+		const hitSlopPress = useHitSlopPress({
+			hitSlop: props.hitSlop,
+			shouldOpenOnLongPress: props.shouldOpenOnLongPress,
+			onOpen: show,
+		});
+
+		return <NativeMenuComponent {...props} {...hitSlopPress} ref={nativeRef} />;
 	},
 );
 

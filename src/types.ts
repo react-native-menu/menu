@@ -168,7 +168,6 @@ type MenuComponentPropsBase = {
 	preferredMenuElementOrder?: "automatic" | "priority" | "fixed";
 	/**
 	 * Custom OpenSpace hitSlop prop. Works like touchable hitslop.
-	 * @platform iOS
 	 */
 	hitSlop?: {
 		top: number;
@@ -213,6 +212,7 @@ export type NativeMenuComponentProps = AccessibilityProps & {
 	onOpenMenu?: () => void;
 	actions: ProcessedMenuAction[];
 	actionsHash: string;
+	shouldOpenOnLongPress?: boolean;
 	title?: string;
 	hitSlop?: MenuComponentProps["hitSlop"];
 	testID?: string;

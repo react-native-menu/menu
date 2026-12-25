@@ -3,7 +3,6 @@ package com.reactnativemenu
 import android.content.res.ColorStateList
 import android.content.res.Resources
 import android.graphics.Color
-import android.graphics.Rect
 import android.os.Build
 import android.text.Spannable
 import android.text.SpannableStringBuilder
@@ -25,11 +24,6 @@ class MenuView(private val mContext: ReactContext) : ReactViewGroup(mContext) {
   private var mIsMenuDisplayed = false
   private var mIsOnLongPress = false
   private var mGestureDetector: GestureDetector
-  private var mHitSlopRect: Rect? = null
-    set(value) {
-      field = value
-      updateTouchDelegate()
-    }
 
   init {
     mGestureDetector = GestureDetector(mContext, object : GestureDetector.SimpleOnGestureListener() {
@@ -87,16 +81,6 @@ class MenuView(private val mContext: ReactContext) : ReactViewGroup(mContext) {
       prepareMenu()
     }
     return true
-  }
-
-  override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-    super.onSizeChanged(w, h, oldw, oldh)
-    updateTouchDelegate()
-  }
-
-  override fun onAttachedToWindow() {
-    super.onAttachedToWindow()
-    updateTouchDelegate()
   }
 
   override fun onDetachedFromWindow() {
@@ -351,24 +335,6 @@ class MenuView(private val mContext: ReactContext) : ReactViewGroup(mContext) {
       val surfaceId: Int = UIManagerHelper.getSurfaceId(this)
       dispatcher?.dispatchEvent(MenuOnOpenEvent(surfaceId, id, id))
       mPopupMenu.show()
-    }
-  }
-
-  private fun updateTouchDelegate() {
-    post {
-      val hitRect = Rect()
-      getHitRect(hitRect)
-
-      mHitSlopRect?.let {
-        hitRect.left -= it.left
-        hitRect.top -= it.top
-        hitRect.right += it.right
-        hitRect.bottom += it.bottom
-      }
-
-      (parent as? ViewGroup)?.let {
-        it.touchDelegate = TouchDelegate(hitRect, this)
-      }
     }
   }
 

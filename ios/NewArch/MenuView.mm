@@ -54,6 +54,9 @@ using namespace facebook::react;
             [self onCloseMenu];
         };
         self.contentView = _view;
+        // See isAccessibilityElement
+        _view.isAccessibilityElement = NO;
+        _view.accessibilityElementsHidden = YES;
     }
 
   return self;
@@ -210,14 +213,23 @@ using namespace facebook::react;
     [super updateProps:props oldProps:oldProps];
 }
 
+#pragma mark - Accessibility
+
+// React Native's view takes isAccessibilityElement from its contentView. The button has no label, so it
+// stays out of accessibility, and this view is an element only when its props say so, as a View is.
+// Otherwise VoiceOver reaches the children, which describe the menu, and its tap on one lands on the button.
+- (BOOL)isAccessibilityElement
+{
+    return static_cast<const ViewProps &>(*_props).accessible;
+}
+
 #pragma mark - Opening on a long press
 
 // The button is this view's contentView, which React Native keeps above the children, so it takes
-// every touch: with the menu opening on a long press, a child never received a tap, and VoiceOver
-// read the whole view as one element (the view takes isAccessibilityElement from its contentView).
-// In that mode the context menu interaction lives on this view instead and the button steps out of
-// touches and accessibility: a tap reaches the child under the finger, a long press opens the
-// button's menu, and VoiceOver reaches each child. A menu that opens on a tap is unchanged.
+// every touch: with the menu opening on a long press, a child never received a tap. In that mode the
+// context menu interaction lives on this view instead and the button steps out of touches: a tap
+// reaches the child under the finger, and a long press opens the button's menu. A menu that opens on
+// a tap is unchanged.
 //
 // This runs only when shouldOpenOnLongPress changes, so it relies on prepareForRecycle keeping
 // _props, as the button's own showsMenuAsPrimaryAction already does: if a recycled view were reset
@@ -236,8 +248,6 @@ using namespace facebook::react;
             _longPressInteraction = nil;
         }
         _view.userInteractionEnabled = !longPress;
-        _view.isAccessibilityElement = !longPress;
-        _view.accessibilityElementsHidden = longPress;
         [self applyLongPressThemeVariant];
     }
 }

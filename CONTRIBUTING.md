@@ -60,9 +60,9 @@ As of the latest update, `com.reactnativemenu.MenuViewManager` has been refactor
 For consistency:
 
 - When making version-specific modifications, ensure you update the appropriate implementation of `MenuViewManager`:
-  - `src/reactNativeVersionPatch/75/MenuViewManager.kt` for React Native < 0.76
-  - `src/reactNativeVersionPatch/latest/MenuViewManager.kt` for React Native >= 0.76
-- If adding a new file that depends on React Native version, create folders under `reactNativeVersionPatch` for both `75` and `latest` and include the version-specific implementations there.
+  - `android/src/reactNativeVersionPatch/MenuViewManager/75/com/reactnativemenu/MenuViewManager.kt` for React Native < 0.76
+  - `android/src/reactNativeVersionPatch/MenuViewManager/latest/com/reactnativemenu/MenuViewManager.kt` for React Native >= 0.76
+- If adding a new file that depends on React Native version, create a subdirectory for the component under `android/src/reactNativeVersionPatch` with both `75` and `latest` source sets and include the version-specific implementations there.
 - Update `build.gradle` to include the new file in the `sourceSets`, so it’s dynamically selected based on the React Native version.
 
 This approach ensures consistent version handling and clean separation of code across versions.
